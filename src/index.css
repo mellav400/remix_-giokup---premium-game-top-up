@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Prioritize Helvetica as requested by user */
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Georgia", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Sophisticated Dark Jade Color Palette */
+  --color-jade-bg: #091a18;
+  --color-jade-dark: #0d2622;
+  --color-jade-mid: #1b4d44;
+  --color-jade-accent: #3ea891;
+  --color-jade-glow: #76e1c9;
+  --color-text-main: #e6f2f0;
+  --color-text-dim: #8ba8a3;
+  --color-jade-glass: rgba(27, 77, 68, 0.2);
+
+  /* Mapping for existing classes to support the new theme */
+  --color-jade-50: #091a18;   /* bg */
+  --color-jade-100: #0d2622;  /* dark */
+  --color-jade-200: #1b4d44;  /* mid */
+  --color-jade-300: #3ea891;  /* accent */
+  --color-jade-400: #76e1c9;  /* glow */
+  --color-jade-500: #3ea891;  /* accent */
+  --color-jade-600: #76e1c9;  /* glow */
+  --color-jade-700: #e6f2f0;  /* text main */
+  --color-jade-800: #8ba8a3;  /* text dim */
+  --color-jade-900: #0d2622;
+  --color-jade-950: #091a18;
+}
+
+@layer base {
+  body {
+    @apply bg-jade-bg text-text-main antialiased selection:bg-jade-accent selection:text-jade-bg overflow-x-hidden;
+  }
+  
+  /* Hide scrollbars on mobile and tablet as requested */
+  @media (max-width: 1024px) {
+    * {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    *::-webkit-scrollbar {
+      display: none !important;
+    }
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .jade-card {
+    @apply bg-jade-dark border border-jade-mid rounded-xl p-5 shadow-[0_10px_30px_rgba(0,0,0,0.3)];
+  }
+  
+  .pane-title {
+    @apply font-serif italic text-sm uppercase tracking-[2px] text-jade-accent border-l-3 border-jade-accent pl-3 mb-6;
+  }
+
+  .jade-glass {
+    @apply bg-jade-glass backdrop-blur-md border border-white/5 shadow-xl;
+  }
+}
+
